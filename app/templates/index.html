@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="FlowLens transforma registros de automações em indicadores operacionais."
+    />
+    <title>FlowLens AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Página inicial do FlowLens">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>FlowLens</span>
+        </a>
+        <span class="version-badge">MVP 0.1</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">Observabilidade para automações</p>
+          <h1>Transforme logs dispersos em decisões claras.</h1>
+          <p class="hero-copy">
+            Envie os registros de execução e acompanhe confiabilidade, desempenho e pontos de
+            atenção em uma única visão.
+          </p>
+        </section>
+
+        <section class="upload-panel" aria-labelledby="upload-title">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">ETAPA 01</p>
+              <h2 id="upload-title">Importar execuções</h2>
+            </div>
+            <a href="/sample-data" class="sample-link">Baixar arquivo de exemplo</a>
+          </div>
+
+          <form id="upload-form">
+            <label class="drop-zone" id="drop-zone" for="file-input">
+              <input id="file-input" name="file" type="file" accept=".csv,.xlsx" required />
+              <span class="upload-icon" aria-hidden="true">↥</span>
+              <strong id="drop-title">Solte seu arquivo aqui</strong>
+              <span id="drop-help">ou clique para selecionar um CSV ou XLSX de até 5 MB</span>
+            </label>
+            <button class="primary-button" id="submit-button" type="submit" disabled>
+              Analisar execuções
+            </button>
+          </form>
+
+          <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="results" id="results" hidden aria-labelledby="results-title">
+          <div class="section-heading">
+            <div>
+              <p class="step-label">ETAPA 02</p>
+              <h2 id="results-title">Visão operacional</h2>
+            </div>
+            <p id="source-file" class="source-file"></p>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Execuções</span>
+              <strong id="total-executions">—</strong>
+              <small>registros processados</small>
+            </article>
+            <article class="metric-card accent-card">
+              <span>Taxa de sucesso</span>
+              <strong id="success-rate">—</strong>
+              <small id="success-breakdown">—</small>
+            </article>
+            <article class="metric-card">
+              <span>Tempo médio</span>
+              <strong id="average-duration">—</strong>
+              <small>por execução</small>
+            </article>
+            <article class="metric-card">
+              <span>Mais utilizada</span>
+              <strong class="metric-name" id="most-used">—</strong>
+              <small>automação líder</small>
+            </article>
+          </div>
+
+          <div class="analysis-grid">
+            <article class="content-card summary-card">
+              <div class="card-title-row">
+                <span class="card-icon">✦</span>
+                <h3>Resumo da análise</h3>
+              </div>
+              <p id="analysis-summary"></p>
+              <ul id="insights-list" class="insights-list"></ul>
+            </article>
+
+            <article class="content-card">
+              <div class="card-title-row">
+                <span class="card-icon muted-icon">⌁</span>
+                <h3>Desempenho por automação</h3>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Automação</th>
+                      <th>Execuções</th>
+                      <th>Sucesso</th>
+                      <th>Falhas</th>
+                      <th>Tempo médio</th>
+                    </tr>
+                  </thead>
+                  <tbody id="automation-table"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>FlowLens AI</span>
+        <span>Dados confiáveis antes de decisões inteligentes.</span>
+      </footer>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+

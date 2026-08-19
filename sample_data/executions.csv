@@ -1,0 +1,14 @@
+automation_name,executed_by,executed_at,duration_seconds,status,error_message
+Cadastro de Funcionários,ana.silva,2026-08-11T08:05:00-03:00,42.8,success,
+Conciliação Fiscal,bruno.souza,2026-08-11T08:45:00-03:00,91.2,success,
+Cadastro de Funcionários,carla.lima,2026-08-11T10:10:00-03:00,47.1,error,CPF ausente
+Relatório de Benefícios,ana.silva,2026-08-12T09:30:00-03:00,27.5,success,
+Cadastro de Funcionários,bruno.souza,2026-08-12T11:42:00-03:00,44.9,success,
+Conciliação Fiscal,carla.lima,2026-08-12T14:04:00-03:00,103.6,error,Arquivo de entrada bloqueado
+Relatório de Benefícios,ana.silva,2026-08-13T08:51:00-03:00,25.3,success,
+Cadastro de Funcionários,bruno.souza,2026-08-13T13:20:00-03:00,46.2,error,Data de admissão inválida
+Conciliação Fiscal,carla.lima,2026-08-14T09:15:00-03:00,88.7,success,
+Cadastro de Funcionários,ana.silva,2026-08-14T15:45:00-03:00,40.1,success,
+Relatório de Benefícios,bruno.souza,2026-08-15T10:05:00-03:00,29.8,success,
+Cadastro de Funcionários,carla.lima,2026-08-15T16:32:00-03:00,50.4,error,Centro de custo não encontrado
+
